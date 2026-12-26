@@ -1,0 +1,65 @@
+:root{--serif:"Cormorant Garamond","Tiro Devanagari Hindi",Georgia,serif;--sans:"Mukta","Noto Sans Devanagari",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#75505a;color:#fbeedf;font:400 17px/1.6 var(--sans);overflow-x:clip}
+.page{--g:max(5vw,18px);background:var(--floor);color:var(--ink);min-height:100vh}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:focus-visible,iframe:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+img{display:block;width:100%;height:auto}
+h1,h2,h3,p,ol,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;text-wrap:balance}
+
+/* a painting with its words in the quiet part */
+.scene{position:relative;background:var(--wall);color:var(--sink,var(--ink))}
+.scene>img{aspect-ratio:16/9;object-fit:cover;object-position:68% 100%;max-height:92vh}
+.say{padding:26px var(--g) 22px}
+.say h1,.say h2{font-size:clamp(42px,6.2vw,92px)}
+.say .hi{font:400 clamp(24px,2.6vw,38px)/1.35 "Tiro Devanagari Hindi",var(--serif);margin-top:6px;opacity:.92}
+.say p.hook{font-size:clamp(17px,1.5vw,21px);line-height:1.5;margin-top:14px;max-width:27em}
+.go{display:inline-block;margin-top:16px;padding:10px 0;font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;padding:14px var(--g);background:var(--wall);color:var(--sink,var(--ink));font-size:16px}
+nav a{padding:9px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+nav .home{font:600 22px/1.2 var(--serif);margin-right:auto}
+@media(min-width:960px){
+ nav{position:absolute;inset:0 0 auto;z-index:2;background:none}
+ .top{position:relative}
+ .top.t-mal nav{position:static;background:var(--wall)}
+ .scene .say{position:absolute;left:0;top:0;bottom:24%;width:min(56%,760px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:70px 0 0 var(--g)}
+ .home-top .say{width:39%}
+ .a-mal .say{top:30%;bottom:auto;padding-top:0}
+ .a-arr .say{width:37%}
+}
+@media(max-width:959px){nav .home{flex-basis:100%;padding-bottom:0}.scene>img{aspect-ratio:4/3}}
+
+/* the rest of a page */
+.wrap{padding:clamp(34px,5vw,72px) var(--g)}
+.lead{font-size:clamp(19px,1.75vw,24px);line-height:1.5;max-width:36em}
+.two{display:grid;gap:34px clamp(30px,5vw,80px)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}
+.film{position:relative;aspect-ratio:16/9;background:#0006;border-radius:3px;overflow:hidden}
+.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film a{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none}
+.film img{position:absolute;inset:0;height:100%;object-fit:cover}
+.film span{position:relative;padding:12px 20px;background:var(--hot);color:#241b22;border-radius:99px;font-weight:600}
+.story .two{row-gap:14px}.story h2,.wrap>h2{font-size:clamp(30px,3.2vw,46px);margin-bottom:18px}
+.soft{color:var(--soft)}
+
+.lyrics{background:color-mix(in srgb,var(--floor) 84%,#000)}
+.heads,.ln{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 28px}
+.heads{color:var(--soft);padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--soft) 40%,transparent);margin-bottom:22px}
+.st{margin-bottom:30px}.st:last-child{margin-bottom:0}
+.ln{padding:5px 0}.ln [lang=hi]{font-family:"Tiro Devanagari Hindi",var(--sans);font-size:18px;line-height:1.55}
+.ln [lang=en]{color:var(--soft)}
+.song{font:500 clamp(20px,2vw,27px)/1.4 var(--serif)}
+.song .ln{display:block;padding:2px 0 2px 1.2em;text-indent:-1.2em}.song .ln [lang=en]{color:inherit}
+@media(min-width:900px){.song{columns:2;column-gap:70px}.song .st{break-inside:avoid}}
+@media(max-width:719px){.heads{display:none}.ln3 .ln{display:block;padding:9px 0}.ln3 .ln span{display:block}}
+
+.qa{display:grid;gap:26px clamp(30px,5vw,80px)}
+@media(min-width:760px){.qa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qa h3{font-size:25px;line-height:1.2;margin-bottom:6px}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 24px}
+.facts dt{color:var(--soft)}.facts i{font-style:normal;white-space:nowrap}
+footer{padding:30px var(--g) 44px;border-top:1px solid color-mix(in srgb,var(--soft) 35%,transparent)}
+footer p{max-width:46em}footer p+p{margin-top:10px}
+.next .say h2{font-size:clamp(36px,4.6vw,68px)}
