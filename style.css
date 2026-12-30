@@ -28,8 +28,14 @@ nav .home{font:600 22px/1.2 var(--serif);margin-right:auto}
  .home-top .say{width:39%}
  .a-mal .say{top:30%;bottom:auto;padding-top:0}
  .a-arr .say{width:37%}
+ /* a full picture gets its words beside it, not on it */
+ .top.t-kal nav{position:static;background:var(--wall)}
+ .scene.a-kal{display:grid;grid-template-columns:minmax(0,37fr) minmax(0,63fr);align-items:center}
+ .scene.a-kal>img{order:2;max-height:none}
+ .scene.a-kal .say{position:static;width:auto;padding:24px 3vw 24px var(--g)}
+ .scene.a-kal .say h1,.scene.a-kal .say h2{font-size:clamp(42px,5.2vw,84px)}
 }
-@media(max-width:959px){nav .home{flex-basis:100%;padding-bottom:0}.scene>img{aspect-ratio:4/3}}
+@media(max-width:959px){nav .home{flex-basis:100%;padding-bottom:0}.scene>img{aspect-ratio:4/3}.scene.a-kal>img{aspect-ratio:16/9}}
 
 /* the rest of a page */
 .wrap{padding:clamp(34px,5vw,72px) var(--g)}
